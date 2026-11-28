@@ -1,5 +1,6 @@
 package com.franlop.android_firebase.ui.screens.auth
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -109,10 +108,10 @@ fun SignUpScreen(analytics: AnalyticsManager, navigation: NavController) {
         }
 
         Spacer(modifier = Modifier.height(40.dp))
-        ClickableText(
-            text = AnnotatedString("¿Ya tienes cuenta? Inicia sesión"),
-            onClick = {
-                navigation.popBackStack()
+        Text(
+            text = "¿Ya tienes cuenta? Inicia sesión",
+            modifier = Modifier.clickable {
+            navigation.popBackStack()
             },
             style = TextStyle(
                 fontSize = 14.sp,

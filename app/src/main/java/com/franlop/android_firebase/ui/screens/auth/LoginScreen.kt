@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -33,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -69,15 +67,15 @@ fun LoginScreen(analytics: AnalyticsManager, navigation: NavController) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        ClickableText(
-            text = AnnotatedString("¿No tienes una cuenta? Regístrate"),
+        Text(
+            text = "¿No tienes una cuenta? Regístrate",
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(40.dp),
-            onClick = {
-                navigation.navigate(Routes.SignUp.route)
-                analytics.logButtonClicked("Click: No tienes una cuenta? Regístrate")
-            },
+                .padding(40.dp)
+                .clickable {
+                    navigation.navigate(Routes.SignUp.route)
+                    analytics.logButtonClicked("Click: No tienes una cuenta? Regístrate")
+                },
             style = TextStyle(
                 fontSize = 14.sp,
                 fontFamily = FontFamily.Default,
@@ -143,13 +141,13 @@ fun LoginScreen(analytics: AnalyticsManager, navigation: NavController) {
             }
         }
         Spacer(modifier = Modifier.height(20.dp))
-        ClickableText(
-            text = AnnotatedString("¿Olvidaste tu contraseña?"),
-            onClick = {
-                navigation.navigate(Routes.ForgotPassword.route) {
-                    popUpTo(Routes.Login.route) { inclusive = true }
-                }
-                analytics.logButtonClicked("Click: ¿Olvidaste tu contraseña?")
+        Text(
+            text = "¿Olvidaste tu contraseña?",
+            modifier = Modifier.clickable {
+            navigation.navigate(Routes.ForgotPassword.route) {
+                popUpTo(Routes.Login.route) { inclusive = true }
+            }
+            analytics.logButtonClicked("Click: ¿Olvidaste tu contraseña?")
             },
             style = TextStyle(
                 fontSize = 14.sp,
@@ -159,13 +157,13 @@ fun LoginScreen(analytics: AnalyticsManager, navigation: NavController) {
             )
         )
         Spacer(modifier = Modifier.height(10.dp))
-        ClickableText(
-            text = AnnotatedString("Forzar cierre Crashlytics"),
-            onClick = {
-                val crashlytics = com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance()
-                crashlytics.setCustomKey("pantalla", Routes.Login.route)
-                crashlytics.log("Cierre forzado desde LoginScreen")
-                throw RuntimeException("Prueba de Crashlytics")
+        Text(
+            text = "Forzar cierre Crashlytics",
+            modifier = Modifier.clickable {
+            val crashlytics = com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance()
+            crashlytics.setCustomKey("pantalla", Routes.Login.route)
+            crashlytics.log("Cierre forzado desde LoginScreen")
+            throw RuntimeException("Prueba de Crashlytics")
             },
             style = TextStyle(
                 fontSize = 14.sp,

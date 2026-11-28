@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Photo
 import com.franlop.android_firebase.ui.screens.storage.CloudStorageScreen
-import androidx.compose.material.icons.outlined.ExitToApp
+import androidx.compose.material.icons.automirrored.outlined.ExitToApp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Button
@@ -123,7 +123,7 @@ fun HomeScreen(analytics: AnalyticsManager, navigation: NavController) {
                             showDialog = true
                         }
                     ) {
-                        Icon(Icons.Outlined.ExitToApp, contentDescription = "Cerrar sesión")
+                        Icon(Icons.AutoMirrored.Outlined.ExitToApp, contentDescription = "Cerrar sesión")
                     }
                 }
             )
@@ -194,7 +194,7 @@ fun RowScope.AddItem(screens: BottomNavScreen, currentDestination: NavDestinatio
     NavigationBarItem(
         label = { Text(text = screens.title) },
         icon = { Icon(imageVector = screens.icon, contentDescription = "Icons") },
-        selected = currentDestination.hierarchy?.any {
+        selected = currentDestination.hierarchy.any {
             it.route == screens.route
         } == true,
         onClick = {
@@ -230,7 +230,7 @@ sealed class BottomNavScreen(val route: String, val title: String, val icon: Ima
     object Note : BottomNavScreen(
         route = "notes",
         title = "Notas",
-        icon = Icons.Default.List
+        icon = Icons.AutoMirrored.Filled.List
     )
     object Photos : BottomNavScreen(
         route = "photos",

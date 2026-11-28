@@ -16,6 +16,7 @@ class MyFirebaseService : FirebaseMessagingService() {
         message.notification?.let { showNotification(it.title, it.body) }
     }
 
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun onNewToken(token: String) {
         Log.d("FCM", "Nuevo token: $token")
     }
