@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.franlop.android_firebase"
+        applicationId = "com.yairperez.androidfirebase"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
